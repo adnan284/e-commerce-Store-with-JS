@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>LUXE Store</title>
+</head>
+
+<body>
+
+    <div id="container">
+
+        <div id="smallCursor"></div>
+        <div id="shadowCursor"></div>
+
+        <div class="promo-banner">✦ FREE SHIPPING ON ORDERS OVER $75 — USE CODE LUXE25 FOR 25% OFF ✦</div>
+        <nav>
+            <div class="logo">LUXE<span>·</span>SHOP</div>
+            <div class="nav-right">
+                <div id="userIndicator" style="display:none" class="user-badge">
+                    <div class="user-avatar" id="userAvatarNav">J</div>
+                    <span id="userNameNav">John</span>
+                </div>
+                <button class="nav-btn" id="signInNavBtn" onclick="openModal('signin')">Sign In</button>
+                <button class="nav-btn primary" id="signUpNavBtn" onclick="openModal('signup')">Sign Up</button>
+                <button class="cart-btn" onclick="openModal('cart')">
+                    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-badge">New Collection 2025</div>
+            <h1>Elevate Your <span>Everyday</span> Style</h1>
+            <p>Discover curated collections of premium products crafted for those who appreciate the finer things.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-num">10K+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">50K+</div>
+                    <div class="stat-label">Customers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">4.9★</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">98%</div>
+                    <div class="stat-label">Satisfied</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search products, brands, categories…"
+                        oninput="filterProducts()">
+                </div>
+                <select class="filter-select" id="categoryFilter" onchange="filterProducts()">
+                    <option value="">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Home">Home & Living</option>
+                    <option value="Beauty">Beauty</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Books">Books</option>
+                </select>
+                <select class="filter-select" id="priceFilter" onchange="filterProducts()">
+                    <option value="">Any Price</option>
+                    <option value="0-50">Under $50</option>
+                    <option value="50-100">$50 – $100</option>
+                    <option value="100-200">$100 – $200</option>
+                    <option value="200+">Over $200</option>
+                </select>
+                <div class="sort-group">
+                    <span class="sort-label">Sort:</span>
+                    <button class="sort-btn active" onclick="setSort('default',this)">Default</button>
+                    <button class="sort-btn" onclick="setSort('price-asc',this)">$ ↑</button>
+                    <button class="sort-btn" onclick="setSort('price-desc',this)">$ ↓</button>
+                    <button class="sort-btn" onclick="setSort('rating',this)">★ Top</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-pills" id="filterPills">
+            <button class="pill active" onclick="setCategory('',this)">All</button>
+            <button class="pill" onclick="setCategory('Electronics',this)">⚡ Electronics</button>
+            <button class="pill" onclick="setCategory('Fashion',this)">👗 Fashion</button>
+            <button class="pill" onclick="setCategory('Home',this)">🏠 Home</button>
+            <button class="pill" onclick="setCategory('Beauty',this)">✨ Beauty</button>
+            <button class="pill" onclick="setCategory('Sports',this)">🏃 Sports</button>
+            <button class="pill" onclick="setCategory('Books',this)">📚 Books</button>
+        </div>
+
+        <div class="products-section">
+            <div class="section-header">
+                <h2 class="section-title">Our Collection</h2>
+                <span class="results-count" id="resultsCount">Showing 24 products</span>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <footer>
+            <p>© 2025 <span>LUXE·SHOP</span> — All rights reserved. Made with ♥ for premium shoppers.</p>
+        </footer>
+
+        <!-- SIGN IN MODAL -->
+        <div class="overlay" id="signinOverlay" onclick="closeOnOverlay(event,'signinOverlay')">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 class="modal-title">Welcome Back</h2>
+                    <button class="close-btn" onclick="closeModal('signin')">✕</button>
+                </div>
+                <button class="social-btn" onclick="socialLogin('Google')">🔵 Continue with Google</button>
+                <button class="social-btn" onclick="socialLogin('Apple')">🍎 Continue with Apple</button>
+                <div class="form-divider">or sign in with email</div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signinEmail" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signinPassword" placeholder="••••••••">
+                </div>
+                <button class="submit-btn" onclick="handleSignIn()">Sign In</button>
+                <div class="form-switch">Don't have an account? <a onclick="switchModal('signin','signup')">Create one
+                        →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIGN UP MODAL -->
+        <div class="overlay" id="signupOverlay" onclick="closeOnOverlay(event,'signupOverlay')">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 class="modal-title">Create Account</h2>
+                    <button class="close-btn" onclick="closeModal('signup')">✕</button>
+                </div>
+                <button class="social-btn" onclick="socialLogin('Google')">🔵 Sign up with Google</button>
+                <button class="social-btn" onclick="socialLogin('Apple')">🍎 Sign up with Apple</button>
+                <div class="form-divider">or register with email</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" id="signupFirst" placeholder="Jane">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" id="signupLast" placeholder="Doe">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="Min. 8 characters">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signupConfirm" placeholder="Repeat password">
+                </div>
+                <button class="submit-btn" onclick="handleSignUp()">Create Account</button>
+                <div class="form-switch">Already have an account? <a onclick="switchModal('signup','signin')">Sign in
+                        →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CART MODAL -->
+        <div class="overlay" id="cartOverlay" onclick="closeOnOverlay(event,'cartOverlay')">
+            <div class="modal cart-modal">
+                <div class="modal-header">
+                    <h2 class="modal-title">Your Cart</h2>
+                    <button class="close-btn" onclick="closeModal('cart')">✕</button>
+                </div>
+                <div class="cart-items" id="cartItems"></div>
+                <div id="cartFooter"></div>
+            </div>
+        </div>
+
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
